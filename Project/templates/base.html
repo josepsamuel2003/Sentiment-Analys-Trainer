@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1', // Indigo 500
+                        secondary: '#a855f7', // Purple 500
+                        dark: {
+                            900: '#111827', // Gray 900
+                            800: '#1f2937', // Gray 800
+                            700: '#374151', // Gray 700
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-dark-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-dark-800 border-b border-dark-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span
+                        class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
+                        SentimentTraining
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+
+        <!-- Stepper -->
+        <div class="mb-10">
+            <div class="flex items-center justify-center space-x-4">
+                {% set steps = [('Upload', '1'), ('EDA', '2'), ('Training', '3'), ('Result', '4')] %}
+                {% for label, step_num in steps %}
+                <div class="flex items-center">
+                    <div class="flex items-center justify-center w-8 h-8 rounded-full border-2 
+                            {% if step == step_num %} border-primary bg-primary text-white 
+                            {% elif step > step_num %} border-primary bg-primary text-white
+                            {% else %} border-gray-600 text-gray-400 {% endif %} font-bold text-sm">
+                        {{ step_num }}
+                    </div>
+                    <span
+                        class="ml-2 text-sm font-medium {% if step >= step_num %} text-gray-200 {% else %} text-gray-500 {% endif %}">
+                        {{ label }}
+                    </span>
+                    {% if not loop.last %}
+                    <div class="w-10 h-0.5 mx-4 bg-gray-700"></div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Content Block -->
+        <div class="bg-dark-800 rounded-xl shadow-xl border border-dark-700 p-8">
+            {% block content %}{% endblock %}
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-800 border-t border-dark-700 py-6 mt-12">
+        <div class="text-center text-gray-400 text-sm">
+            &copy; 2024 SentimentTraining Project. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+
+</html>

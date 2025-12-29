@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% set step = '3' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-10">
+
+    <!-- Title Section -->
+    <div class="text-center">
+        <h2 class="text-3xl font-bold mb-2">Model Configuration</h2>
+        <p class="text-gray-400">Review class distribution and choose your algorithm.</p>
+    </div>
+
+    <!-- EDA Stats (Moved from Step 2) -->
+    <div class="bg-dark-900 rounded-lg p-6 border border-dark-700 shadow-inner">
+        <h3 class="text-lg font-semibold mb-4 text-gray-300">Class Distribution (Target: {{ label_col }})</h3>
+        {% if class_counts %}
+        <div class="space-y-4">
+            {% for label, count in class_counts.items() %}
+            <div>
+                <div class="flex justify-between mb-1">
+                    <span class="text-sm font-medium text-gray-300">{{ label }}</span>
+                    <span class="text-sm font-medium text-gray-400">{{ count }} samples</span>
+                </div>
+                <div class="w-full bg-dark-700 rounded-full h-2.5">
+                    {# Simple width calculation logic for bar #}
+                    {% set max_count = class_counts.values()|max %}
+                    {% set width = (count / max_count) * 100 %}
+                    <div class="bg-secondary h-2.5 rounded-full" style="width: {{ width }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-gray-500">Distribution data unavailable.</p>
+        {% endif %}
+    </div>
+
+    <!-- Algorithm Configuration -->
+    <form action="/train" method="post" class="space-y-8">
+        <input type="hidden" name="filename" value="{{ filename }}">
+        <input type="hidden" name="text_col" value="{{ text_col }}">
+        <input type="hidden" name="label_col" value="{{ label_col }}">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Model Selection -->
+            <div class="col-span-1 md:col-span-2">
+                <label class="block text-sm font-medium text-gray-300 mb-3">Model Architecture</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Option 1: Logistic Regression -->
+                    <label class="relative flex cursor-pointer">
+                        <input type="radio" name="model" value="logreg" class="peer sr-only" checked>
+                        <div
+                            class="w-full p-4 rounded-lg bg-dark-900 border border-dark-700 cursor-pointer peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary hover:bg-dark-700 transition-all">
+                            <div class="font-bold text-white">Logistic Regression</div>
+                            <div class="text-xs text-gray-400 mt-1">Basic baseline, fast training.</div>
+                        </div>
+                    </label>
+
+                    <!-- Option 2: Random Forest -->
+                    <label class="relative flex cursor-pointer">
+                        <input type="radio" name="model" value="rf" class="peer sr-only">
+                        <div
+                            class="w-full p-4 rounded-lg bg-dark-900 border border-dark-700 cursor-pointer peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary hover:bg-dark-700 transition-all">
+                            <div class="font-bold text-white">Random Forest</div>
+                            <div class="text-xs text-gray-400 mt-1">Robust, handles noise well.</div>
+                        </div>
+                    </label>
+
+
+
+                    <!-- Option 3: Decision Tree -->
+                    <label class="relative flex cursor-pointer">
+                        <input type="radio" name="model" value="dt" class="peer sr-only">
+                        <div
+                            class="w-full p-4 rounded-lg bg-dark-900 border border-dark-700 cursor-pointer peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary hover:bg-dark-700 transition-all">
+                            <div class="font-bold text-white">Decision Tree</div>
+                            <div class="text-xs text-gray-400 mt-1">Interpretable, prone to overfitting.</div>
+                        </div>
+                    </label>
+
+                    <!-- Option 4: XGBoost -->
+                    <label class="relative flex cursor-pointer">
+                        <input type="radio" name="model" value="xgb" class="peer sr-only">
+                        <div
+                            class="w-full p-4 rounded-lg bg-dark-900 border border-dark-700 cursor-pointer peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary hover:bg-dark-700 transition-all">
+                            <div class="font-bold text-white">XGBoost</div>
+                            <div class="text-xs text-gray-400 mt-1">High performance gradient boosting.</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Max Features -->
+            <div class="col-span-1 md:col-span-2">
+                <label class="block text-sm font-medium text-gray-300 mb-2">Max TF-IDF Features</label>
+                <input type="number" name="max_features" value="5000" min="1000" max="20000" step="500"
+                    class="w-full bg-dark-900 border border-dark-700 text-gray-100 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5">
+                <p class="mt-1 text-xs text-gray-500">Vocabulary size limit to control memory usage.</p>
+            </div>
+
+        </div>
+
+        <div class="flex justify-center pt-4">
+            <button type="submit"
+                class="w-full md:w-auto text-white bg-gradient-to-r from-primary to-secondary hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-primary font-bold rounded-lg text-lg px-12 py-3 transition-all transform hover:scale-105 shadow-lg">
+                Start Training
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

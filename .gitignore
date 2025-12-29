@@ -1,0 +1,23 @@
+# Virtual Environment
+venv/
+env/
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Uploads & Data
+uploads/
+Project/uploads/
+
+# Models (Optional: Comment out if you want to track models)
+models/*.pkl
+Project/models/*.pkl
+
+# OS Files
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

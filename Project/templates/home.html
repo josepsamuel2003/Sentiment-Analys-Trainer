@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set step = '1' %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+    <h2 class="text-3xl font-bold mb-6 text-center">Upload Dataset</h2>
+
+    {% if error %}
+    <div class="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded relative mb-6" role="alert">
+        <strong class="font-bold">Error!</strong>
+        <span class="block sm:inline">{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <form action="/upload" method="post" enctype="multipart/form-data" class="space-y-6">
+
+        <!-- File Input -->
+        <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">CSV File</label>
+            <div class="flex items-center justify-center w-full">
+                <label for="dropzone-file"
+                    class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-600 border-dashed rounded-lg cursor-pointer bg-dark-700 hover:bg-dark-600 transition-colors">
+                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                        <svg aria-hidden="true" class="w-10 h-10 mb-3 text-gray-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                            </path>
+                        </svg>
+                        <p class="text-sm text-gray-400"><span class="font-semibold">Click to upload</span> or drag and
+                            drop</p>
+                        <p class="text-xs text-gray-500">CSV file (MAX. 10MB)</p>
+                    </div>
+                    <input id="dropzone-file" type="file" name="file" class="hidden" required accept=".csv" />
+                </label>
+            </div>
+        </div>
+
+        <div class="flex justify-center mt-8">
+            <button type="submit"
+                class="text-white bg-gradient-to-r from-primary to-secondary hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-primary font-medium rounded-lg text-sm px-8 py-3 text-center transition-all transform hover:scale-105">
+                Next: Select Columns
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% set step = '2' %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="flex justify-between items-center">
+        <h2 class="text-3xl font-bold">Data Preview & Column Selection</h2>
+        <span
+            class="bg-primary bg-opacity-20 text-indigo-300 text-xs font-medium px-3 py-1 rounded-full border border-primary">
+            File: {{ filename }}
+        </span>
+    </div>
+
+    <!-- Data Preview -->
+    <div>
+        <h3 class="text-lg font-semibold mb-4 text-gray-300">Raw Data (First 5 Rows)</h3>
+        <div class="overflow-x-auto rounded-lg border border-dark-700">
+            <style>
+                table.dataframe {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+
+                table.dataframe th,
+                table.dataframe td {
+                    padding: 0.75rem;
+                    border-bottom: 1px solid #374151;
+                    white-space: nowrap;
+                }
+
+                table.dataframe th {
+                    background-color: #1f2937;
+                    text-align: left;
+                    font-weight: 600;
+                    color: #e5e7eb;
+                }
+
+                table.dataframe td {
+                    color: #d1d5db;
+                }
+
+                table.dataframe tr:last-child td {
+                    border-bottom: none;
+                }
+            </style>
+            {{ tables|safe }}
+        </div>
+    </div>
+
+    <!-- Column Selection Form -->
+    <div class="bg-dark-900 rounded-lg p-6 border border-dark-700">
+        <h3 class="text-lg font-semibold mb-6 text-gray-300">Select Feature & Target Columns</h3>
+
+        <form action="/prepare_training" method="post">
+            <input type="hidden" name="filename" value="{{ filename }}">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Text Column Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Select Text Column (Feature)</label>
+                    <div class="relative">
+                        <select name="text_col" required
+                            class="block w-full px-4 py-3 text-base text-gray-200 bg-dark-700 border border-dark-600 rounded-lg focus:ring-primary focus:border-primary appearance-none cursor-pointer hover:bg-dark-600 transition-colors">
+                            <option value="" disabled selected>-- Choose Text Column --</option>
+                            {% for col in columns %}
+                            <option value="{{ col }}">{{ col }}</option>
+                            {% endfor %}
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500">The column containing the text to be analyzed.</p>
+                </div>
+
+                <!-- Label Column Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Select Label Column (Target)</label>
+                    <div class="relative">
+                        <select name="label_col" required
+                            class="block w-full px-4 py-3 text-base text-gray-200 bg-dark-700 border border-dark-600 rounded-lg focus:ring-primary focus:border-primary appearance-none cursor-pointer hover:bg-dark-600 transition-colors">
+                            <option value="" disabled selected>-- Choose Label Column --</option>
+                            {% for col in columns %}
+                            <option value="{{ col }}">{{ col }}</option>
+                            {% endfor %}
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500">The column containing the sentiment labels.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-8">
+                <button type="submit"
+                    class="flex items-center space-x-2 text-white bg-gradient-to-r from-primary to-secondary hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-primary font-medium rounded-lg text-sm px-8 py-3 transition-all transform hover:scale-105">
+                    <span>Analyze & Configure Model</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
